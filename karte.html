@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>シャルロッテ 宝箱カルテ</title>
+<meta name="description" content="好きな色やモチーフを教えていただくと、あなたに合わせて宝箱をお仕立てします。">
+<meta property="og:title" content="シャルロッテ 宝箱カルテ">
+<meta property="og:description" content="好きな色やモチーフを教えていただくと、あなたに合わせて宝箱をお仕立てします。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maisondecharlotte.github.io/karte.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<style>
+:root{--bg:#f8ece8;--paper:#fffdfb;--ink:#4a3436;--mute:#8d7774;--line:#ead6d0;--rose:#b07a80;--gold:#b8996a;--chip:#f6e6e3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+.hero{text-align:center;background:var(--paper);border:1px solid var(--gold);outline:3px double var(--gold);outline-offset:-8px;border-radius:4px;padding:28px 20px 22px}
+.hero .sc{font-family:"Pinyon Script",cursive;color:var(--rose);font-size:40px;line-height:1;margin:0}
+.hero h1{font-size:19px;margin:8px 0 6px;letter-spacing:.08em}
+.hero p{margin:0;color:var(--mute);font-size:13.5px}
+.bday{display:flex;gap:10px;clear:both;width:100%}.bday select{flex:1 1 0;min-width:0}.privacy{text-align:center;margin:18px 0 10px}
+.demo{margin:12px 0 0;text-align:center;font-size:12px;color:var(--rose)}
+form{display:grid;gap:14px;margin-top:18px}
+fieldset{border:0;margin:0;background:var(--paper);border-radius:14px;padding:16px;border:1px solid var(--line)}
+legend{float:left;width:100%;padding:0;margin:0 0 8px;font-weight:700;font-size:15px}
+legend small{font-weight:400;color:var(--mute);font-size:12px;margin-left:6px}
+.req{font-size:11px;color:#fff;background:var(--rose);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:2px}
+.q{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:15px;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.opts input:checked+span{background:var(--rose);border-color:var(--rose);color:#fff}
+.opts input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.col .opts span{display:flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+input[type=text],input[type=email],textarea,select{width:100%;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;clear:both}
+textarea{min-height:70px}
+.note{font-size:12px;color:var(--mute);margin:6px 0 0;clear:both}
+button{font:inherit;font-weight:700;letter-spacing:.1em;background:var(--rose);color:#fff;border:0;border-radius:999px;padding:14px;cursor:pointer}
+.done{display:none;text-align:center;background:var(--paper);border-radius:14px;padding:30px 18px;border:1px solid var(--gold)}
+.done .sc{font-family:"Pinyon Script",cursive;color:var(--rose);font-size:36px;margin:0}
+</style></head><body><div class="wrap">
+<div class="hero">
+  <p class="sc">Maison de Charlotte</p>
+  <h1>あなたのための 宝箱カルテ</h1>
+  <p>好きな色・モチーフ・いまの毎日を教えてください。<br>シャルロッテが、あなたにぴったりのアクセサリーで<br>宝箱をコーディネートします。</p>
+</div>
+<p class="demo" id="demo" hidden></p>
+<form id="f">
+<fieldset><legend><span class="q">01</span>お名前<span class="req">必須</span><small>ご注文時のお名前</small></legend><input type="text" id="nm" placeholder="例：佐藤 花子" required></fieldset>
+<fieldset><legend><span class="q">02</span>ふりがな<span class="req">必須</span><small>ひらがなで</small></legend><input type="text" id="kana" placeholder="例：さとう はなこ" required pattern="[ぁ-ゖー\s　]+" title="ひらがなでご記入ください"></fieldset>
+<fieldset><legend><span class="q">03</span>メールアドレス<span class="req">必須</span><small>ご注文のときと同じメールアドレス</small></legend><input type="email" id="email" placeholder="例：hanako@example.com" required autocomplete="email" inputmode="email"></fieldset>
+<fieldset><legend><span class="q">04</span>Instagramのお名前<small>わかれば</small></legend><input type="text" id="ig" placeholder="@"></fieldset>
+<fieldset><legend><span class="q">05</span>年齢<small>任意</small></legend><select id="age"><option value="">答えない</option><option>10代</option><option>20代前半</option><option>20代後半</option><option>30代前半</option><option>30代後半</option><option>40代前半</option><option>40代後半</option><option>50代</option><option>60代以上</option></select></fieldset>
+<fieldset><legend><span class="q">06</span>お誕生日<small>任意・月と日だけ</small></legend><div class="bday"><select id="bm"><option value="">月</option><option value="1">1月</option><option value="2">2月</option><option value="3">3月</option><option value="4">4月</option><option value="5">5月</option><option value="6">6月</option><option value="7">7月</option><option value="8">8月</option><option value="9">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option></select><select id="bd"><option value="">日</option><option value="1">1日</option><option value="2">2日</option><option value="3">3日</option><option value="4">4日</option><option value="5">5日</option><option value="6">6日</option><option value="7">7日</option><option value="8">8日</option><option value="9">9日</option><option value="10">10日</option><option value="11">11日</option><option value="12">12日</option><option value="13">13日</option><option value="14">14日</option><option value="15">15日</option><option value="16">16日</option><option value="17">17日</option><option value="18">18日</option><option value="19">19日</option><option value="20">20日</option><option value="21">21日</option><option value="22">22日</option><option value="23">23日</option><option value="24">24日</option><option value="25">25日</option><option value="26">26日</option><option value="27">27日</option><option value="28">28日</option><option value="29">29日</option><option value="30">30日</option><option value="31">31日</option></select></div></fieldset>
+<fieldset class="col"><legend><span class="q">07</span>好きなアクセサリーの色<span class="req">必須</span></legend><div class="opts">
+<label><input type="radio" name="color" value="ゴールド" required><span><i class="dot" style="background:#d4b26a"></i>ゴールド</span></label>
+<label><input type="radio" name="color" value="シルバー"><span><i class="dot" style="background:#cfd2d6"></i>シルバー</span></label>
+<label><input type="radio" name="color" value="どちらも"><span>どちらも好き</span></label></div></fieldset>
+<fieldset class="col"><legend><span class="q">08</span>心ときめくカラー<small>いくつでも</small></legend><div class="opts">
+<label><input type="checkbox" name="tone" value="赤"><span><i class="dot" style="background:#d9363e"></i>赤</span></label><label><input type="checkbox" name="tone" value="ピンク"><span><i class="dot" style="background:#f2a7bb"></i>ピンク</span></label><label><input type="checkbox" name="tone" value="オレンジ"><span><i class="dot" style="background:#f39a4a"></i>オレンジ</span></label><label><input type="checkbox" name="tone" value="黄色"><span><i class="dot" style="background:#f2d34f"></i>黄色</span></label><label><input type="checkbox" name="tone" value="緑"><span><i class="dot" style="background:#5fae6b"></i>緑</span></label><label><input type="checkbox" name="tone" value="水色"><span><i class="dot" style="background:#9fd3ef"></i>水色</span></label><label><input type="checkbox" name="tone" value="青"><span><i class="dot" style="background:#3d6fc4"></i>青</span></label><label><input type="checkbox" name="tone" value="紫"><span><i class="dot" style="background:#9a6cc2"></i>紫</span></label><label><input type="checkbox" name="tone" value="白"><span><i class="dot" style="background:#ffffff"></i>白</span></label><label><input type="checkbox" name="tone" value="黒"><span><i class="dot" style="background:#222222"></i>黒</span></label><label><input type="checkbox" name="tone" value="ベージュ"><span><i class="dot" style="background:#e3cfb2"></i>ベージュ</span></label><label><input type="checkbox" name="tone" value="ブラウン"><span><i class="dot" style="background:#8a5a3c"></i>ブラウン</span></label></div><input type="text" id="tonefree" maxlength="100" placeholder="ほかに好きな色があれば自由にどうぞ（例：くすみピンク、ミントグリーン）"></fieldset>
+<fieldset><legend><span class="q">09</span>好きなモチーフ<small>いくつでも</small></legend><div class="opts">
+<label><input type="checkbox" name="motif" value="リボン"><span>リボン</span></label><label><input type="checkbox" name="motif" value="ハート"><span>ハート</span></label><label><input type="checkbox" name="motif" value="パール"><span>パール</span></label><label><input type="checkbox" name="motif" value="お花"><span>お花</span></label><label><input type="checkbox" name="motif" value="クローバー"><span>クローバー</span></label><label><input type="checkbox" name="motif" value="星・月"><span>星・月</span></label><label><input type="checkbox" name="motif" value="蝶"><span>蝶</span></label><label><input type="checkbox" name="motif" value="王冠"><span>王冠</span></label><label><input type="checkbox" name="motif" value="ビジュー"><span>キラキラのビジュー</span></label><label><input type="checkbox" name="motif" value="天然石"><span>天然石</span></label></div></fieldset>
+<fieldset><legend><span class="q">10</span>雰囲気</legend><div class="opts">
+<label><input type="radio" name="taste" value="甘め・ガーリー"><span>甘め・ガーリー</span></label><label><input type="radio" name="taste" value="上品・エレガント"><span>上品・エレガント</span></label><label><input type="radio" name="taste" value="シンプル・華奢"><span>シンプル・華奢</span></label><label><input type="radio" name="taste" value="ヴィンテージ"><span>ヴィンテージ</span></label><label><input type="radio" name="taste" value="華やか・存在感"><span>華やか・存在感</span></label></div></fieldset>
+<fieldset><legend><span class="q">11</span>いちばん使うシーン</legend><div class="opts">
+<label><input type="checkbox" name="scene" value="お仕事"><span>お仕事</span></label><label><input type="checkbox" name="scene" value="学校"><span>学校</span></label><label><input type="checkbox" name="scene" value="子育て中"><span>子育て中</span></label><label><input type="checkbox" name="scene" value="お出かけ・デート"><span>お出かけ・デート</span></label><label><input type="checkbox" name="scene" value="特別な日"><span>特別な日</span></label></div>
+<p class="note">お仕事でつけられない物があれば、下の「つけられないもの」で教えてください</p></fieldset>
+<fieldset><legend><span class="q">12</span>つけられないアクセサリー<small>あれば</small></legend><div class="opts">
+<label><input type="checkbox" name="ng" value="ピアス"><span>ピアス（穴なし）</span></label><label><input type="checkbox" name="ng" value="リング"><span>リング</span></label><label><input type="checkbox" name="ng" value="ネックレス"><span>ネックレス</span></label><label><input type="checkbox" name="ng" value="ブレスレット"><span>ブレスレット</span></label></div></fieldset>
+<fieldset><legend><span class="q">13</span>金属アレルギー<span class="req">必須</span></legend><div class="opts">
+<label><input type="radio" name="allergy" value="なし" required><span>なし</span></label><label><input type="radio" name="allergy" value="あり"><span>あり</span></label><label><input type="radio" name="allergy" value="わからない"><span>わからない</span></label></div></fieldset>
+<fieldset><legend><span class="q">14</span>リングのサイズ</legend><select id="ring"><option value="">わからない</option><option>フリーサイズ</option><option>6号</option></select><p class="note">シャルロッテのリングは、フリーサイズか6号のご用意です</p></fieldset>
+<fieldset><legend><span class="q">15</span>髪の長さ<small>ヘアアクセを選ぶ目安に</small></legend><div class="opts">
+<label><input type="radio" name="hair" value="ショート"><span>ショート</span></label><label><input type="radio" name="hair" value="ボブ"><span>ボブ</span></label><label><input type="radio" name="hair" value="ミディアム"><span>ミディアム</span></label><label><input type="radio" name="hair" value="ロング"><span>ロング</span></label></div></fieldset>
+<fieldset><legend><span class="q">16</span>おまけの雑貨で嬉しいもの<small>自由に</small></legend><textarea id="zakka" placeholder="例：ヘアクリップ、ポーチ、バッグチャーム、ミラー"></textarea></fieldset>
+<fieldset><legend><span class="q">17</span>苦手なもの・入れてほしくないもの<small>あれば</small></legend><textarea id="nope" placeholder="例：ハートモチーフ、ヘアピン、キャンドル（香りが苦手）"></textarea></fieldset>
+<fieldset><legend><span class="q">18</span>シャルロッテへひとこと<small>自由に</small></legend><textarea id="msg" placeholder="例：持っていないブレスレットが欲しいです／パーソナルカラーはブルベ夏です"></textarea></fieldset>
+<p class="note privacy">いただいた情報は、宝箱のお仕立てとご連絡にだけ使わせていただきます。</p>
+<button type="submit">宝箱カルテを送る</button>
+</form>
+<div class="done" id="done"><p class="sc">Merci</p><p>ありがとうございます。<br>次の宝箱から、いただいた好みでコーディネートします。<br>好みが変わったら、いつでもこのカルテを書き直せます。</p></div>
+</div>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// 2026-11-27 LINEの中（LIFF）で開いた時だけ、LINEのIDトークンを一緒に送る（カルテとLINEの友だちを自動でつなぐ）。ふつうのブラウザでは何もしない。
+var LIFF_ID='2012826417-5YoFMHI9', LINE_TOKEN='';
+try{ if(window.liff){ liff.init({liffId:LIFF_ID}).then(function(){ if(liff.isLoggedIn()){ LINE_TOKEN=liff.getIDToken()||''; } }).catch(function(){}); } }catch(e){}
+</script>
+<script>
+var GAS='https://script.google.com/macros/s/AKfycbyHoqfYiID1jEjSLQBVY25cQDnwjZwW3xjp0KWQdxMEom3uCghswPBgUX9DpbLTpOXcCw/exec';
+var DEMO=/[?&]demo=1/.test(location.search);if(DEMO){var dm=document.getElementById('demo');dm.textContent='※ これは見本です。送信してもどこにも届きません';dm.hidden=false;}
+function vals(n){return [].slice.call(document.querySelectorAll('input[name="'+n+'"]:checked')).map(function(x){return x.value})}
+function sp(t){return String(t||'').split(/[、,，\n\/／・]+/).map(function(x){return x.trim()}).filter(String).slice(0,10)}
+function one(n){var v=vals(n);return v[0]||''}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var b=e.target.querySelector('button');
+ var bm=document.getElementById('bm').value,bd=document.getElementById('bd').value;
+ var body={type:'charlotte_karte_submit',lineIdToken:LINE_TOKEN,name:document.getElementById('nm').value,kana:document.getElementById('kana').value.trim(),email:document.getElementById('email').value.trim().toLowerCase(),bday:(bm&&bd)?bm+'/'+bd:'',ig:document.getElementById('ig').value,color:one('color'),tone:vals('tone').concat(sp(document.getElementById('tonefree').value)),motif:vals('motif'),taste:one('taste'),scene:vals('scene'),ng:vals('ng'),allergy:one('allergy'),ring:document.getElementById('ring').value,hair:one('hair'),zakka:sp(document.getElementById('zakka').value),nope:document.getElementById('nope').value,msg:(document.getElementById('age').value?'年齢：'+document.getElementById('age').value+'／':'')+document.getElementById('msg').value};
+ function done(){e.target.style.display='none';document.getElementById('demo').hidden=true;document.getElementById('done').style.display='block';scrollTo(0,0)}
+ if(DEMO){done();return}
+ b.disabled=true;b.textContent='送信しています…';
+ fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)done();else{b.disabled=false;b.textContent='宝箱カルテを送る';alert((j&&j.msg)||'送信できませんでした。もう一度お試しください。')}}).catch(function(){b.disabled=false;b.textContent='宝箱カルテを送る';alert('送信できませんでした。電波の良い所でもう一度お試しください。')});
+});
+</script></body></html>
